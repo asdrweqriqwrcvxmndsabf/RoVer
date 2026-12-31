@@ -1,0 +1,212 @@
+/* --- Base Reset & Page Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    color-scheme: dark;
+    color: rgb(255, 255, 255);
+    font-family: "Builder Sans", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    background-color: #111216; /* Roblox default dark mode background */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* --- Top Header Navigation --- */
+header {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-start !important; /* Moves logo layout back to the left */
+    background-color: #111216;
+    padding: 16px 24px !important; /* Adds proportional padding top/bottom/left */
+    border-bottom: 1px solid #111216; 
+    box-sizing: border-box;
+}
+
+header .MuiGrid-container {
+    width: 100% !important;
+    display: flex;
+    justify-content: flex-start !important; 
+    align-items: center;
+}
+
+/* Specific constraint for the Top Header Image */
+header img {
+    height: 24px !important; /* Forces it to a clean, small brand header asset size */
+    width: auto !important;
+    filter: brightness(0) invert(1) !important; /* Forces your source image to pure white (255, 255, 255) */
+}
+
+/* --- Main Form Container --- */
+.MuiContainer-root {
+    background-color: #111216;
+    border: 1px solid #111216;
+    border-radius: 8px;
+    padding: 40px;
+    width: 100%;
+    max-width: 440px; /* Standard login widget width */
+    margin: 40px auto;
+    text-align: center;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Main Title */
+.css-geyuby-Typography-root-Typography-h3-title {
+    font-size: 22px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 20px;
+}
+
+hr.MuiDivider-root {
+    border: none;
+    border-top: 1px solid #111216;
+    margin-bottom: 24px;
+}
+
+.css-wkkm27-Typography-root-Typography-body1-Typography-colorPrimary-description {
+    color: #d5d5d7;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+/* --- User Avatar & Identity --- */
+.MuiAvatar-root {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 12px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #111216;
+    border: 2px solid #111216;
+}
+
+.MuiAvatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.css-tuz62m-Typography-root-Typography-largeLabel2-avatarCaption {
+    font-size: 18px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 28px;
+}
+
+/* --- Action Buttons --- */
+button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    border: none;
+}
+
+/* "Continue" Primary Action Button */
+.MuiButton-containedSecondary {
+    background-color: #d5d5d7;
+    color: #191B1D;
+    margin-bottom: 16px;
+}
+
+.MuiButton-containedSecondary:hover {
+    background-color: #c0c0c2;
+}
+
+/* "Or" Decorative Separator Row */
+.css-cwl6yn-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0;
+    color: #85898D;
+    font-size: 14px;
+}
+
+.css-1eflhz3-border {
+    flex-grow: 1;
+    height: 1px;
+    background-color: #393B3D;
+}
+
+.css-58077z-Typography-root-Typography-body2-content {
+    padding: 0 12px;
+    text-transform: uppercase;
+}
+
+/* "Change Account" Secondary Action Button */
+.MuiButton-outlinedSecondary {
+    background-color: transparent;
+    color: #d5d5d7;
+    border: 1px solid #d5d5d7;
+}
+
+.MuiButton-outlinedSecondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Footer Area --- */
+footer {
+    width: 100%;
+    background-color: #111214;
+    padding: 24px;
+    font-size: 12px;
+    color: #85898D;
+    text-align: center;
+    border-top: 1px solid #111216;
+}
+
+/* Specific layout adjustments and constraint rules for the Footer Image Container */
+.css-1o1b8p-Grid-root-logo {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-bottom: 16px !important; /* Adds breathing gap between logo and web links */
+}
+
+/* Specific constraint for the Bottom Footer Image */
+.css-1o1b8p-Grid-root-logo img {
+    height: 18px !important; /* Slightly smaller size format for footer proportions */
+    width: auto !important;
+    filter: brightness(0) invert(1) !important; /* Forces your source image to pure white (255, 255, 255) */
+}
+
+.css-1e5a888-Grid-root-externalLinks {
+    margin: 12px 0;
+}
+
+.css-1e5a888-Grid-root-externalLinks a {
+    color: #d5d5d7;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+.css-1e5a888-Grid-root-externalLinks a:hover {
+    text-decoration: underline;
+}
+
+.css-rtgaaj-linkDivider {
+    color: #393B3D;
+}
+
+.css-1njkcha-Grid-root-copyright {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}

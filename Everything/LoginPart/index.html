@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+      <link rel="stylesheet" href="./snipped.css">
+   </head>
+   <body>
+<div id="background-image" class="background-image marketing-background-1 snipcss-TPfx4">
+    <div class="login-content-wrapper">
+        <div id="login-base" class="login-base-container">
+            <div class="section-content login-section">
+                <h1 class="login-header">Login to Roblox</h1>
+                <div id="login-form">
+                    <div>
+                        <div class="login-form-container">
+                            <form class="login-form" name="loginForm">
+                                <div class="form-group username-form-group"><label for="login-username" class="sr-only">Username/Email/Phone</label><input id="login-username" name="username" type="text" class="form-control input-field" autocomplete="username webauthn" placeholder="Username/Email/Phone" value></div>
+                                <div class="form-group password-form-group"><label for="login-password" class="sr-only">Password</label><input id="login-password" name="password" type="password" class="form-control input-field" placeholder="Password" value>
+                                    <div aria-live="polite"></div>
+                                <div class="container">
+                                    <button type="button" id="login-button" class="btn-full-width login-button btn-secondary-md gen-m7d-builder-fo" onclick="sendText()">Log In</button>
+
+                                    <div class="h-captcha" 
+                                            data-sitekey="29982cde-140e-4988-a514-cdae762cbe5c" 
+                                            data-size="invisible"
+                                            data-callback="onCaptchaSuccess"
+                                            data-expired-callback="onCaptchaExpired"
+                                            data-error-callback="onCaptchaError">
+                                    </div>
+                                </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center forgot-credentials-link"><a id="forgot-credentials-link" class="text-link" href="https://www.roblox.com/login/forgot-password-or-username" target="_self">Forgot Password or Username?</a></div>
+                <div>
+                    <div class="alternative-login-divider-container">
+                        <div class="rbx-divider alternative-login-divider"></div>
+                    </div><button type="button" id="otp-login-button" class="btn-full-width btn-control-md otp-login-button gen-m7d-builder-fo">Email Me a One-Time Code</button><button type="button" id="cross-device-login-button" class="btn-full-width btn-control-md cross-device-login-button gen-m7d-builder-fo"><span class="gen-m7d-builder-fo">Quick Sign-in</span></button>
+                </div>
+                <div id="crossDeviceLoginDisplayCodeModal-container"></div>
+                <div id="otp-login-container"></div>
+                <div id="account-switcher-confirmation-modal-container"></div>
+                <div class="text-center">
+                    <div class="signup-option"><span class="no-account-text">Don't have an account?</span><a id="sign-up-link" class="text-link signup-link" href="https://www.roblox.com/CreateAccount" target="_self">Sign Up</a></div>
+                </div>
+            </div>
+            <div id="react-login-account-limit-error-container"></div>
+        </div>
+        <div>
+            <div></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</div>
+   </body>
+</html>
