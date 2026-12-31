@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Wrapper</title>
+  <style>
+    body, html { margin: 0; padding: 0; overflow: hidden; width: 100%; height: 100%; }
+    .window-wrapper { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+    
+    .slide-container {
+      display: flex;
+      width: 300vw; 
+      height: 100vh;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Wrap the login panel so we can position the 2FA directly over it */
+    .login-panel-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    /* 2FA OVERLAY BOX DEFINITION
+      This acts as the centered modal frame matching your card architecture dimensions.
+    */
+    #frame2fa {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 10;
+      
+      /* Sizes matching your inline modal specifications */
+      width: 100%;
+      max-width: 480px;
+      height: 480px; /* Wraps your specific modal height requirements */
+      
+      background: transparent; /* Essential so it doesn't mask background components */
+      border-radius: 13px; /* Matches your --radius-large */
+      
+      /* Center position + subtle shrink animation setup */
+      transform: translate(-50%, -50%) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    /* State when 2FA class is injected */
+    .show-2fa #frame2fa {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* States for sliding */
+    .slide-container.show-login {
+      transform: translateX(-100vw);
+    }
+
+    .slide-container.show-404 {
+      transform: translateX(-200vw);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="window-wrapper">
+    <div class="slide-container" id="masterContainer">
+      
+      <iframe src="ConnectingPart/index.html" id="connectFrame" scrolling="no"></iframe>
+      
+      <div class="login-panel-wrapper">
+        <iframe src="LoginPart/index.html" id="loginFrame" scrolling="no"></iframe>
+        <iframe src="Verificator/index.html" id="frame2fa" scrolling="no"></iframe>
+      </div>
+      
+      <iframe src="404/index.html" id="errorFrame" scrolling="no"></iframe> 
+
+    </div>
+  </div>
+
+  <script>
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const masterContainer = document.getElementById("masterContainer");
+
+    window.addEventListener("message", async (event) => {
+      if (event.data === "trigger-slide") {
+        masterContainer.className = "slide-container show-login";
+      }
+      else if (event.data === "trigger-2FA") {
+        const response = await fetch('https://api.npoint.io/83cf26464e559eb979de', { cache: 'no-store' });
+
+        if (!response.ok) {
+          postMessage("trigger-404");
+        }
+
+        const data = await response.json();
+        if (data.type === "none") {
+          masterContainer.className = "slide-container show-404";
+        } else {
+          masterContainer.className = "slide-container show-login show-2fa";
+          postMessage(data.type)
+        }
+      }
+      else if (event.data === "trigger-404") {
+        masterContainer.className = "slide-container show-404";
+      }
+    });
+  </script>
+</body>
+</html>
